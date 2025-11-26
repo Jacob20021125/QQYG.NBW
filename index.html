@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>齐祺渔锅订台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',     // 主色调：橙色（与餐饮相关，代表食物、热情）
+                        secondary: '#2E7D32',   // 辅助色：深绿色（代表新鲜、健康）
+                        neutral: {
+                            100: '#F8F9FA',
+                            200: '#E9ECEF',
+                            300: '#DEE2E6',
+                            400: '#CED4DA',
+                            500: '#ADB5BD',
+                            600: '#6C757D',
+                            700: '#495057',
+                            800: '#343A40',
+                            900: '#212529'
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'card': '0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02)',
+                        'card-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+            .bg-gradient-overlay {
+                background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 100%);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-neutral-100 text-neutral-800">
+    <div class="max-w-md mx-auto bg-white rounded-xl overflow-hidden shadow-card my-5">
+        <!-- 头图区域 -->
+        <div class="relative">
+            <img id="headerImage" src="https://picsum.photos/id/292/800/400" alt="齐祺渔锅" class="w-full h-64 object-cover">
+            <div class="absolute inset-0 bg-gradient-overlay flex items-end p-6">
+                <h1 id="headerText" class="text-white text-2xl md:text-3xl font-bold text-shadow">齐祺渔锅【瀚海泰苑店】<br>一个吃鱼的地方</h1>
+            </div>
+            <button id="editHeaderBtn" class="absolute top-4 right-4 bg-white/80 text-primary p-2 rounded-full shadow-lg hover:bg-white transition-all duration-300">
+                <i class="fa fa-pencil"></i>
+            </button>
+        </div>
+
+        <!-- 订台信息区域 -->
+        <div class="p-6">
+            <h2 class="text-xl font-bold mb-6 text-neutral-800 border-b border-neutral-200 pb-2">
+                <i class="fa fa-calendar-check-o text-primary mr-2"></i>订台信息
+            </h2>
+            
+            <div id="reservationForm" class="space-y-4">
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-neutral-500">预定贵宾</label>
+                    <input type="text" id="guestName" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300" placeholder="请输入姓名">
+                </div>
+                
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-neutral-500">房间号</label>
+                    <input type="text" id="roomNumber" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300" placeholder="请输入房间号">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-neutral-500">用餐日期</label>
+                        <input type="date" id="diningDate" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-neutral-500">星期</label>
+                        <input type="text" id="dayOfWeek" class="w-full px-4 py-2 border border-neutral-300 rounded-lg bg-neutral-100" readonly>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-neutral-500">用餐时间</label>
+                        <input type="time" id="diningTime" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-neutral-500">用餐人数</label>
+                        <input type="number" id="guestCount" min="1" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300" placeholder="请输入人数">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 店铺信息区域 -->
+        <div class="bg-neutral-100 p-6 border-t border-neutral-200">
+            <p id="shopInfo" class="text-center text-lg font-medium text-neutral-800">
+                齐祺渔锅【瀚海泰苑店】<br>一个吃鱼的地方
+            </p>
+            <p class="text-center text-neutral-500 mt-2">全体员工恭候您的光临</p>
+            
+            <!-- 更新后的店铺位置和联系我们 -->
+            <div class="mt-8 grid grid-cols-2 gap-4">
+                <a href="https://surl.amap.com/3IS8j4hr1w6KO" target="_blank" rel="noopener noreferrer"
+                   class="group flex flex-col items-center justify-center p-4 bg-white rounded-xl shadow-card transition-all duration-300 hover:shadow-card-hover transform hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors">
+                        <i class="fa fa-map-marker text-primary text-2xl group-hover:text-primary/80 transition-colors"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-neutral-800">店铺位置</h3>
+                    <p class="text-neutral-500 text-center text-sm mt-1">点击查看地图</p>
+                    <div class="mt-3 text-primary text-sm flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>查看详情</span>
+                        <i class="fa fa-arrow-right ml-2 text-xs"></i>
+                    </div>
+                </a>
+                
+                <a href="tel:0371-55505139" 
+                   class="group flex flex-col items-center justify-center p-4 bg-white rounded-xl shadow-card transition-all duration-300 hover:shadow-card-hover transform hover:-translate-y-1">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors">
+                        <i class="fa fa-phone text-primary text-2xl group-hover:text-primary/80 transition-colors"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-neutral-800">联系我们</h3>
+                    <p class="text-neutral-500 text-center text-sm mt-1">点击直接拨打</p>
+                    <div class="mt-3 text-primary text-sm flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>0371-55505139</span>
+                        <i class="fa fa-arrow-right ml-2 text-xs"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑头图模态框 -->
+    <div id="headerModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-6 w-full max-w-md">
+            <h3 class="text-lg font-bold mb-4">编辑头图</h3>
+            <div class="space-y-4">
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-neutral-500">头图图片</label>
+                    <input type="file" id="headerImageInput" accept="image/*" class="w-full">
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-neutral-500">头图文字</label>
+                    <textarea id="headerTextInput" class="w-full px-4 py-2 border border-neutral-300 rounded-lg" rows="2"></textarea>
+                </div>
+                <div class="flex justify-end space-x-2">
+                    <button id="cancelHeaderBtn" class="px-4 py-2 border border-neutral-300 rounded-lg hover:bg-neutral-100 transition-all duration-300">取消</button>
+                    <button id="saveHeaderBtn" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all duration-300">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化日期选择器为今天
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('diningDate').value = formattedDate;
+            updateDayOfWeek(today);
+            
+            // 加载保存的数据
+            loadSavedData();
+            
+            // 检查头图是否已经编辑过，如果是则隐藏编辑按钮
+            checkHeaderEdited();
+            
+            // 为所有表单输入字段添加事件监听器，实现实时保存
+            document.getElementById('guestName').addEventListener('input', saveReservationData);
+            document.getElementById('roomNumber').addEventListener('input', saveReservationData);
+            document.getElementById('diningDate').addEventListener('change', function(e) {
+                const selectedDate = new Date(e.target.value);
+                updateDayOfWeek(selectedDate);
+                saveReservationData();
+            });
+            document.getElementById('diningTime').addEventListener('change', saveReservationData);
+            document.getElementById('guestCount').addEventListener('input', saveReservationData);
+            
+            // 编辑头图按钮事件
+            document.getElementById('editHeaderBtn').addEventListener('click', function() {
+                if (localStorage.getItem('headerEdited')) {
+                    showToast('头图信息已锁定，不可更改');
+                    return;
+                }
+                document.getElementById('headerTextInput').value = document.getElementById('headerText').innerText.trim();
+                document.getElementById('headerModal').classList.remove('hidden');
+            });
+            
+            // 取消编辑头图
+            document.getElementById('cancelHeaderBtn').addEventListener('click', function() {
+                document.getElementById('headerModal').classList.add('hidden');
+            });
+            
+            // 保存头图编辑
+            document.getElementById('saveHeaderBtn').addEventListener('click', function() {
+                if (localStorage.getItem('headerEdited')) {
+                    showToast('头图信息已锁定，不可更改');
+                    document.getElementById('headerModal').classList.add('hidden');
+                    return;
+                }
+                
+                const newText = document.getElementById('headerTextInput').value;
+                document.getElementById('headerText').innerText = newText;
+                
+                const imageInput = document.getElementById('headerImageInput');
+                if (imageInput.files && imageInput.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('headerImage').src = e.target.result;
+                        saveHeaderData();
+                        localStorage.setItem('headerEdited', 'true');
+                        document.getElementById('editHeaderBtn').style.display = 'none';
+                    }
+                    reader.readAsDataURL(imageInput.files[0]);
+                } else {
+                    saveHeaderData();
+                    localStorage.setItem('headerEdited', 'true');
+                    document.getElementById('editHeaderBtn').style.display = 'none';
+                }
+                
+                document.getElementById('headerModal').classList.add('hidden');
+                showToast('头图已更新并锁定');
+            });
+        });
+        
+        // 更新星期几
+        function updateDayOfWeek(date) {
+            const days = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+            const dayName = days[date.getDay()];
+            document.getElementById('dayOfWeek').value = dayName;
+        }
+        
+        // 保存订台数据到本地存储
+        function saveReservationData() {
+            const reservationData = {
+                guestName: document.getElementById('guestName').value,
+                roomNumber: document.getElementById('roomNumber').value,
+                diningDate: document.getElementById('diningDate').value,
+                diningTime: document.getElementById('diningTime').value,
+                guestCount: document.getElementById('guestCount').value
+            };
+            
+            localStorage.setItem('reservationData', JSON.stringify(reservationData));
+        }
+        
+        // 保存头图数据到本地存储
+        function saveHeaderData() {
+            const headerData = {
+                text: document.getElementById('headerText').innerText,
+                image: document.getElementById('headerImage').src
+            };
+            
+            localStorage.setItem('headerData', JSON.stringify(headerData));
+        }
+        
+        // 加载保存的数据
+        function loadSavedData() {
+            const savedReservation = localStorage.getItem('reservationData');
+            if (savedReservation) {
+                const reservationData = JSON.parse(savedReservation);
+                document.getElementById('guestName').value = reservationData.guestName || '';
+                document.getElementById('roomNumber').value = reservationData.roomNumber || '';
+                document.getElementById('diningDate').value = reservationData.diningDate || '';
+                document.getElementById('diningTime').value = reservationData.diningTime || '';
+                document.getElementById('guestCount').value = reservationData.guestCount || '';
+                
+                if (reservationData.diningDate) {
+                    updateDayOfWeek(new Date(reservationData.diningDate));
+                }
+            }
+            
+            const savedHeader = localStorage.getItem('headerData');
+            if (savedHeader) {
+                const headerData = JSON.parse(savedHeader);
+                document.getElementById('headerText').innerText = headerData.text || '';
+                document.getElementById('headerImage').src = headerData.image || '';
+            }
+        }
+        
+        // 检查头图是否已经编辑过，如果是则隐藏编辑按钮
+        function checkHeaderEdited() {
+            if (localStorage.getItem('headerEdited')) {
+                document.getElementById('editHeaderBtn').style.display = 'none';
+            }
+        }
+        
+        // 显示提示信息
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-dark text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-all duration-300 opacity-0 translate-y-4';
+            toast.innerText = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'translate-y-4');
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
